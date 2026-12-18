@@ -5,7 +5,7 @@ ARG TARGETARCH
 COPY .security/emudhra-ca-fix.go /tmp/emudhra-ca-fix.go
 RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /emudhra-ca-policy /tmp/emudhra-ca-fix.go
 
-FROM node:24.22.3-bookworm AS frontend-build
+FROM node:24.24.0-bookworm AS frontend-build
 COPY --from=tls-trust-policy /emudhra-ca-policy /tmp/emudhra-ca-policy
 RUN ["/tmp/emudhra-ca-policy", "--self-delete"]
 
